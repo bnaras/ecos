@@ -199,7 +199,9 @@ extern "C"
 
 	void updateDataEntry_c(ecos_bb_pwork *w, idxint idx, pfloat value);
 
-	settings_bb *get_default_ECOS_BB_settings();
+	settings_bb *get_default_ECOS_BB_settings(void);
+
+#ifndef IGNORE_UNUSED_FUNCTIONS
 
 	/* Calculate the offset into the node_id array */
 	static char *get_bool_node_id(idxint idx, ecos_bb_pwork *prob)
@@ -236,6 +238,8 @@ extern "C"
 	{
 		return abs_2(a - b) < integer_tol;
 	}
+
+#endif /* IGNORE_UNUSED_FUNCTIONS */
 
 #ifdef __cplusplus
 }

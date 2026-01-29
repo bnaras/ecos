@@ -43,6 +43,9 @@ static void print_progress(ecos_bb_pwork *prob)
     PRINTTEXT("%u \t%.2f \t\t%.2f \t\t%.2f\n", (int)prob->iter, prob->global_L, prob->global_U, prob->global_U - prob->global_L);
 }
 
+/* R: the functions below are called only when MI_PRINTLEVEL > 1; the guard
+ * keeps them from being unused static functions at MI_PRINTLEVEL 1. */
+#if MI_PRINTLEVEL > 1
 static void print_ecos_solution(ecos_bb_pwork *prob)
 {
     int i;
@@ -116,6 +119,7 @@ static void print_stats(ecos_bb_pwork *prob)
     PRINTTEXT("\tE_Pcost: %.2f \n", prob->ecos_prob->info->pcost);
     PRINTTEXT("\tE_Dcost: %.2f \n", prob->ecos_prob->info->dcost);
 }
+#endif /* MI_PRINTLEVEL > 1 */
 #endif
 
 static void branch(idxint curr_node_idx, ecos_bb_pwork *prob)

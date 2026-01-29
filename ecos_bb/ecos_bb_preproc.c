@@ -25,6 +25,8 @@
  * [luescherpascal@gmail.com]
  */
 
+#define IGNORE_UNUSED_FUNCTIONS
+
 #include "glblopts.h"
 #include "ecos.h"
 #include "ecos_bb.h"
@@ -355,7 +357,7 @@ void ECOS_BB_cleanup(ecos_bb_pwork *prob, idxint num_vars_keep)
     FREE(prob);
 }
 
-settings_bb *get_default_ECOS_BB_settings()
+settings_bb *get_default_ECOS_BB_settings(void)
 {
     settings_bb *stgs = (settings_bb *)MALLOC(sizeof(settings_bb));
     stgs->maxit = MI_MAXITER;
@@ -367,4 +369,4 @@ settings_bb *get_default_ECOS_BB_settings()
     stgs->reliable_eta = 6;
     stgs->node_selection_method = DIVE_LOWER_NODE;
     return stgs;
-};
+}
