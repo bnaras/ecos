@@ -288,7 +288,7 @@ static void get_branch_var_random(ecos_bb_pwork *prob, idxint *split_idx, pfloat
  * Updates the solver's lb and ub contraints for integer variables
  * to the bounds specified by the node
  */
-static void set_prob(ecos_bb_pwork *prob, char *bool_node_id, pfloat *int_node_id)
+static void set_prob(ecos_bb_pwork *prob, signed char *bool_node_id, pfloat *int_node_id)
 {
     idxint i;
     for (i = 0; i < prob->num_bool_vars; ++i)
@@ -409,7 +409,7 @@ static void calc_tmp_branching_problem(ecos_bb_pwork *problem, pfloat *relaxatio
  * Checks if the ecos result is infeasible, if so it fixes the variable to the other_val
  */
 static int check_infeasible_bool_var(ecos_bb_pwork *problem, const idxint ecos_result, const pfloat relaxation, const idxint node_idx,
-                                     const char other_val, const idxint var_idx, idxint *split_idx, pfloat *split_val,
+                                     const signed char other_val, const idxint var_idx, idxint *split_idx, pfloat *split_val,
                                      const pfloat current_value)
 {
     if (is_infeasible(ecos_result) || relaxation > problem->global_U)
@@ -468,7 +468,7 @@ static int strong_branch_bool_var(ecos_bb_pwork *problem, idxint *split_idx, pfl
                                   pfloat *q_down, pfloat *q_up, const idxint i, const pfloat current_value)
 {
     // save val before branching
-    const char orig_val = problem->tmp_branching_bool_node_id[i];
+    const signed char orig_val = problem->tmp_branching_bool_node_id[i];
     idxint ecos_result;
     // branch down
     problem->tmp_branching_bool_node_id[i] = MI_ZERO;
@@ -958,7 +958,7 @@ static void get_bounds(idxint node_idx, ecos_bb_pwork *prob)
         branchable = 1;
         for (i = 0; i < prob->num_bool_vars; ++i)
         {
-            prob->tmp_bool_node_id[i] = (char)pfloat_round(prob->ecos_prob->x[prob->bool_vars_idx[i]]);
+            prob->tmp_bool_node_id[i] = (signed char)pfloat_round(prob->ecos_prob->x[prob->bool_vars_idx[i]]);
             branchable &= float_eqls(prob->ecos_prob->x[prob->bool_vars_idx[i]], (pfloat)prob->tmp_bool_node_id[i], prob->stgs->integer_tol);
         }
         for (i = 0; i < prob->num_int_vars; ++i)

@@ -123,7 +123,7 @@ extern "C"
 		idxint num_int_vars;
 
 		node *nodes;
-		char *bool_node_ids;
+		signed char *bool_node_ids;
 		pfloat *int_node_ids;
 
 		idxint *bool_vars_idx;
@@ -153,13 +153,13 @@ extern "C"
 		pfloat global_L;
 
 		/* Tmp data */
-		char *tmp_bool_node_id;
+		signed char *tmp_bool_node_id;
 		pfloat *tmp_int_node_id;
 		idxint iter;
 		idxint dive_node_id;
 
 		/* Tmp nodes used for strong branching */
-		char *tmp_branching_bool_node_id;
+		signed char *tmp_branching_bool_node_id;
 		pfloat *tmp_branching_int_node_id;
 
 		/* Pseudocost branching values */
@@ -204,7 +204,7 @@ extern "C"
 #ifndef IGNORE_UNUSED_FUNCTIONS
 
 	/* Calculate the offset into the node_id array */
-	static char *get_bool_node_id(idxint idx, ecos_bb_pwork *prob)
+	static signed char *get_bool_node_id(idxint idx, ecos_bb_pwork *prob)
 	{
 		return &prob->bool_node_ids[prob->num_bool_vars * idx];
 	}
