@@ -36,6 +36,18 @@
 
 #define MIN(X, Y) ((X) < (Y) ? (X) : (Y))
 
+/* R: a uniform draw from {0, ..., n - 1} with R's random number generator
+ * (R.h comes in through glblopts.h). It replaces the C library's rand(),
+ * which CRAN does not allow in a package. */
+static idxint ecos_bb_unif_index(const idxint n)
+{
+    idxint k;
+    GetRNGstate();
+    k = (idxint)R_unif_index((double)n);
+    PutRNGstate();
+    return k;
+}
+
 /* Print utility functions*/
 #if MI_PRINTLEVEL > 0
 static void print_progress(ecos_bb_pwork *prob)
@@ -266,7 +278,7 @@ static void get_branch_var_random(ecos_bb_pwork *prob, idxint *split_idx, pfloat
 {
     while (1)
     {
-        idxint i = rand() % (prob->num_bool_vars + prob->num_int_vars);
+        idxint i = ecos_bb_unif_index(prob->num_bool_vars + prob->num_int_vars);
         *split_val = i < prob->num_bool_vars
                          ? prob->ecos_prob->x[prob->bool_vars_idx[i]]
                          : prob->ecos_prob->x[prob->int_vars_idx[i - prob->num_bool_vars]];
@@ -372,7 +384,7 @@ static idxint *get_shuffled_array(const idxint n)
 
     for (i = 0; i < n - 1; i++)
     {
-        idxint j = i + rand() / (RAND_MAX / (n - i) + 1);
+        idxint j = i + ecos_bb_unif_index(n - i);
         const idxint t = ret_val[j];
         ret_val[j] = ret_val[i];
         ret_val[i] = t;
@@ -603,6 +615,10 @@ static void get_branch_var_strong_branching(ecos_bb_pwork *problem, idxint *spli
 
 #if MI_PRINTLEVEL >= 3
     PRINTTEXT("split_idx: %u, split_val: %f,q: %f, q_down: %f, q_up: %f\n", *split_idx, *split_val, q, best_q_down, best_q_up);
+#else
+    /* R: read only by the print above (-Wunused-but-set-variable) */
+    (void)best_q_down;
+    (void)best_q_up;
 #endif
 }
 
